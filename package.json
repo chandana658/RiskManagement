@@ -10,7 +10,7 @@
     "@sap-cloud-sdk/resilience": "3.12.0",
     "@sap/cds": "^8.0.0",
     "@sap/cds-dk": "^9.8.4",
-    "express": "^4"
+    "express": "^5"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^1.0.0"
