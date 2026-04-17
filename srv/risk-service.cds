@@ -128,26 +128,111 @@ annotate RiskService.Risks with @(UI: {
       Label : 'Admin Information',
       Target: '@UI.FieldGroup#AdminData'
     },
-    {
+   
+     {
       $Type : 'UI.ReferenceFacet',
       Label : 'Mitigations',
-      Target: 'miti/@UI.LineItem'
-    }
+      Target: 'miti/@UI.FieldGroup#MitigationData'
+    },
     
   ]
 });
-annotate RiskService.Mitigations with @(UI: {
-  LineItem : [
+annotate  RiskService.Mitigations with @(UI:{
+HeaderInfo  : {
+    $Type : 'UI.HeaderInfoType',
+    TypeName : 'Mitigation information',
+    TypeNamePlural : 'Mitigation information',
+},
+ LineItem             : [
     {
-       Value: descr 
-       },
-    { 
+      $Type: 'UI.DataField',
+      Value: ID
+    },
+    {
+      $Type: 'UI.DataField',
+      Value: descr
+    },
+    {
+      $Type: 'UI.DataField',
       Value: owner
-       },
-    { 
-      Value: timeline 
+    },
+    {
+      $Type      : 'UI.DataField',
+      Value      : timeline
+   
+    },
+ ],
+      FieldGroup #MitigationData: {
+    $Type: 'UI.FieldGroupType',
+    Label: 'Mitigation Data',
+    Data : [
+      {
+        $Type: 'UI.DataField',
+        Value: ID,
+        Label:'ID'
+      },
+      {
+        $Type: 'UI.DataField',
+        Value: descr,
+        Label:'descr'
+      },
+      {
+        $Type: 'UI.DataField',
+        Value: owner,
+          Label:'owner'
+      },
+      {
+        $Type: 'UI.DataField',
+        Value: timeline,
+          Label:'timeline'
+      },
+    ]
+  },
+  FieldGroup #AdminData: {
+    $Type: 'UI.FieldGroupType',
+    Label: 'Admin Data',
+    Data : [
+      {
+        $Type: 'UI.DataField',
+        Value: createdBy
+      },
+      {
+        $Type: 'UI.DataField',
+        Value: createdAt
+      },
+      {
+        $Type: 'UI.DataField',
+        Value: modifiedBy
+      },
+      {
+        $Type: 'UI.DataField',
+        Value: modifiedAt
+      },
+      {
+        $Type: 'UI.DataField',
+        Value: imp
       }
+    ]
+  },
+  Facets               : [
+    {
+      $Type : 'UI.ReferenceFacet',
+      Label : 'Admin Data',
+      Target: '@UI.FieldGroup#AdminData'
+    },
+    {
+      $Type : 'UI.ReferenceFacet',
+      Label : 'Mitigation Data',
+      Target: '@UI.FieldGroup#MitigationData'
+      
+    },
+    {
+      $Type : 'UI.ReferenceFacet',
+      Label : ' Risk Data',
+      Target: 'risks/@UI.LineItem'
+    },
+ 
   ]
+ 
 });
-
-
+ 
